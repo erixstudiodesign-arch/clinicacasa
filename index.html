@@ -1,0 +1,623 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Casa — Centro de Cuidado Animal (@clinicacasacca)</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Outfit (Títulos arredondados) & Plus Jakarta Sans (Corpo moderno) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Outfit', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        vinho: {
+                            DEFAULT: '#6B0F2B',
+                            dark: '#4A091D',
+                            light: '#8E1A3D',
+                        },
+                        laranja: {
+                            DEFAULT: '#F57C25',
+                            hover: '#E06810',
+                            soft: '#FFF3EC',
+                        },
+                        magenta: {
+                            DEFAULT: '#ED2F73',
+                            hover: '#D42363',
+                            soft: '#FDECF2',
+                        },
+                        petroleo: {
+                            DEFAULT: '#1A5FA8',
+                            light: '#2573C4',
+                            soft: '#EDF4FB',
+                        },
+                        bege: {
+                            DEFAULT: '#CDB9A8',
+                            soft: '#E3D8CE',
+                            dark: '#B9A08D',
+                        },
+                        creme: '#DDD0C5',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 35px -5px rgba(107, 15, 43, 0.08)',
+                        'card-hover': '0 20px 40px -10px rgba(107, 15, 43, 0.14)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Organic blob frame for Hero photo */
+        .hero-blob {
+            border-radius: 58% 42% 45% 55% / 52% 46% 54% 48%;
+            transition: border-radius 0.8s ease;
+        }
+        .hero-blob:hover {
+            border-radius: 48% 52% 55% 45% / 44% 56% 44% 56%;
+        }
+
+        /* Instagram Story ring */
+        .story-ring {
+            background: #ED2F73;
+        }
+
+        /* Hide scrollbars on horizontal stories strip */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Floating gentle animation */
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float-gentle {
+            animation: floatGentle 4.5s ease-in-out infinite;
+        }
+
+        /* Smooth Modal Transitions */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: scale(0.95) translateY(16px);
+            transition: transform 0.28s ease;
+        }
+        .modal-backdrop.active .modal-panel {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Custom subtle header shadow when scrolled */
+        header.scrolled {
+            box-shadow: 0 6px 24px -4px rgba(107, 15, 43, 0.1);
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes whatsapp-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .whatsapp-float-pulse {
+            animation: whatsapp-pulse 1.8s infinite;
+        }
+    </style>
+</head>
+<body class="bg-bege-soft text-slate-700 font-sans antialiased overflow-x-hidden">
+
+    <!-- ==========================================
+         1. HEADER FIXO (NAVBAR)
+         ========================================== -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-40 bg-white/90 backdrop-blur-md border-b border-vinho/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#inicio" class="flex items-center group">
+                <img src="imagens/Log%C3%B3tipo%20Cl%C3%ADnica%20Casa%20Animal%20S.F.webp" alt="Cl?nica Casa - Centro de Cuidado Animal" class="h-[4.86rem] w-auto object-contain group-hover:scale-105 transition-transform">
+            </a>
+
+            <!-- Links Desktop -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                <a href="#inicio" class="hover:text-vinho transition-colors">Início</a>
+                <a href="#servicos" class="hover:text-vinho transition-colors">Serviços</a>
+                <a href="#planos" class="hover:text-vinho transition-colors">Planos Pets</a>
+                <a href="#sobre" class="hover:text-vinho transition-colors">Sobre Nós</a>
+                <a href="#contato" class="hover:text-vinho transition-colors">Contato</a>
+            </nav>
+
+            <!-- CTA Desktop & Mobile Toggle -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="https://www.instagram.com/clinicacasacca/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Clínica Casa" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-magenta-soft text-magenta flex items-center justify-center hover:bg-magenta hover:text-white transition-colors">
+                    <i class="fa-brands fa-instagram text-base sm:text-lg"></i>
+                </a>
+                <a href="https://www.facebook.com/clinicacasacca/?locale=pt_BR" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Clínica Casa" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-petroleo-soft text-petroleo flex items-center justify-center hover:bg-petroleo hover:text-white transition-colors">
+                    <i class="fa-brands fa-facebook-f text-sm sm:text-base"></i>
+                </a>
+                <button onclick="openBookingModal('Consulta Veterinária')" class="hidden sm:inline-flex items-center gap-2 bg-laranja hover:bg-laranja-hover text-white font-display font-semibold text-sm px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 active:translate-y-0">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    Agendar Consulta
+                </button>
+
+                <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden w-10 h-10 rounded-xl bg-laranja-soft text-vinho flex items-center justify-center hover:bg-laranja hover:text-white transition-colors">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-vinho/10 px-6 py-5 space-y-3 shadow-xl">
+            <a href="#inicio" class="block py-2 text-sm font-semibold text-slate-700 hover:text-laranja mobile-link">Início</a>
+            <a href="#servicos" class="block py-2 text-sm font-semibold text-slate-700 hover:text-laranja mobile-link">Serviços</a>
+            <a href="#planos" class="block py-2 text-sm font-semibold text-slate-700 hover:text-laranja mobile-link">Planos Pets</a>
+            <a href="#sobre" class="block py-2 text-sm font-semibold text-slate-700 hover:text-laranja mobile-link">Sobre Nós</a>
+            <a href="#contato" class="block py-2 text-sm font-semibold text-slate-700 hover:text-laranja mobile-link">Contato</a>
+            <button onclick="openBookingModal('Consulta Veterinária'); document.getElementById('mobile-menu').classList.add('hidden')" class="w-full mt-2 bg-laranja hover:bg-laranja-hover text-white font-display font-bold text-sm py-3 rounded-full shadow-md transition-colors">
+                Agendar Consulta
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         3. FAIXA DESTAQUE (referência: Resultado da análise 1.png)
+         ========================================== -->
+    <section class="w-full m-0 p-0 mt-[72px] sm:mt-[80px]">
+        <div class="relative w-full overflow-hidden flex" style="min-height: 51px;">
+            <div class="w-1/2 bg-[#E3136B]"></div>
+            <div class="w-1/2 bg-[#F05A18]"></div>
+            <div class="absolute inset-y-0 right-[2.5%] sm:right-[3.5%] flex items-center">
+                <div class="flex items-center justify-center bg-[#005CB8] px-3 sm:px-4" style="min-width: clamp(74px, 8.45vw, 106px); height: clamp(33px, 3.55vw, 41px);">
+                    <span class="font-display font-medium leading-none select-none" style="font-size: clamp(22px, 2.55vw, 31px); letter-spacing: 0; color: #FF2F86; -webkit-text-stroke: 0.4px rgba(0,0,0,0.75); paint-order: stroke fill; text-shadow: 0 1px 0 #C8125E, 0 2px 0 #B10F53, 0 3px 0 #9A0D48, 1px 1px 0 #C8125E, 2px 2px 0 #9A0D48, 3px 3px 4px rgba(0,0,0,0.35);">24h</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         2. HERO SECTION (IMPACTANTE E ACOLHEDORA)
+         ========================================== -->
+    <section id="inicio" class="relative pt-8 pb-12 lg:pt-12 lg:pb-20 overflow-hidden bg-white">
+        <!-- Pegadas animadas no background -->
+        <div id="hero-paws" class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true" style="z-index:0;"></div>
+        <!-- Faixa decorativa inferior -->
+        <div class="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-1 overflow-hidden pointer-events-none select-none px-1" aria-hidden="true" style="height:35px;">
+            <img src="imagens/cachorro_02_laranja.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/gato_03_rosa.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/cachorro_01_laranja.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/gato_02_rosa.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/cachorro_03_laranja.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/gato_01_rosa.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/cachorro_01_laranja.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/gato_03_rosa.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/cachorro_02_laranja.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/gato_01_rosa.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/cachorro_03_laranja.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/gato_02_rosa.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/cachorro_01_laranja.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/gato_03_rosa.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/cachorro_02_laranja.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/gato_01_rosa.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/cachorro_03_laranja.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/gato_02_rosa.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/gato_03_rosa.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/cachorro_01_laranja.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/gato_01_rosa.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/cachorro_02_laranja.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/gato_02_rosa.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy"><img src="imagens/cachorro_03_laranja.webp" alt="" class="h-[35px] w-auto shrink-0" style="" loading="lazy">
+        </div>
+
+        <!-- Elementos gráficos de fundo -->
+        <div class="absolute top-12 right-[-60px] w-72 h-72 rounded-full bg-magenta/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-[-60px] w-80 h-80 rounded-full bg-magenta/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Coluna de Texto -->
+                <div class="lg:col-span-6 text-center lg:text-left">
+
+                    <h1 class="font-display font-extrabold text-[32px] sm:text-[43px] lg:text-[50px] text-vinho leading-[1.08] tracking-tight mb-6">
+                        Mais cuidado, <span class="text-magenta">menos preocupação</span> para o seu melhor amigo
+                    </h1>
+
+                    <p class="text-[14.4px] sm:text-[16.2px] text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+                        A <strong>Clínica Casa</strong> é um Centro de Cuidado Animal completo. Unimos medicina veterinária preventiva, estrutura moderna e o carinho de quem trata o seu pet como família.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="https://wa.me/5581999999790?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20atendimento%20na%20Cl%C3%ADnica%20Casa." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-laranja hover:bg-laranja-hover text-white font-display font-bold text-[14.4px] px-[29px] py-[14px] rounded-full shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-[18px]"></i>
+                            Agendar no WhatsApp
+                        </a>
+                        <a href="#planos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-magenta-soft text-vinho border-2 border-magenta/20 hover:border-magenta font-display font-bold text-[14.4px] px-[29px] py-[13px] rounded-full shadow-sm transition-all">
+                            <i class="fa-solid fa-shield-heart text-magenta"></i>
+                            Conhecer Planos Pets
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna Visual com Moldura Orgânica -->
+                <div class="lg:col-span-6 relative flex justify-center">
+
+                    <div class="relative w-full max-w-[460px]">
+                        <!-- Moldura orgânica com slide -->
+                        <div class="hero-blob overflow-hidden shadow-2xl border-[6px] border-white bg-bege-soft aspect-[4/4.2] relative" id="hero-slider">
+                            <img src="imagens/image.png_976f4a6a.webp" alt="Clínica Casa - atendimento veterinário" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700" style="opacity:1;">
+                            <img src="imagens/image.png_0076b53e.webp" alt="Clínica Casa - atendimento veterinário" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700" style="opacity:0;">
+                            <img src="imagens/image.png_b7c155f5.webp" alt="Clínica Casa - cuidado com pets" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700" style="opacity:0;">
+                            <img src="imagens/image.png_ec89f228.webp" alt="Clínica Casa - estrutura e cuidado" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700" style="opacity:0;">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SERVIÇOS -->
+    <section id="servicos" class="py-20 lg:py-24" style="background-color:#F5E096;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-vinho mb-4">Tudo o que seu pet precisa em um só lugar</h2>
+                <p class="text-slate-600 text-sm sm:text-base">Do check-up de rotina ao atendimento de plantão, nossa equipe está pronta para cuidar com excelência de cães e gatos.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <div class="bg-white rounded-3xl p-7 shadow-soft hover:shadow-card-hover transition-all duration-300 border border-vinho/5 group hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-magenta-soft text-magenta flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-notes-medical"></i></div>
+                    <h3 class="font-display font-bold text-xl text-vinho mb-2.5">Check-up Preventivo</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">Exames de rotina e diagnóstico precoce para garantir mais anos de vida saudável ao lado de quem você ama.</p>
+                    <button onclick="openBookingModal('Check-up Preventivo')" class="inline-flex items-center gap-2 text-xs font-bold text-magenta">Agendar check-up <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="bg-white rounded-3xl p-7 shadow-soft hover:shadow-card-hover transition-all duration-300 border border-vinho/5 group hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-laranja-soft text-laranja flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-syringe"></i></div>
+                    <h3 class="font-display font-bold text-xl text-vinho mb-2.5">Vacinação</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">Carteira de vacinação em dia com as melhores vacinas para proteger seu pet.</p>
+                    <button onclick="openBookingModal('Vacinação')" class="inline-flex items-center gap-2 text-xs font-bold text-laranja">Agendar vacina <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="bg-white rounded-3xl p-7 shadow-soft hover:shadow-card-hover transition-all duration-300 border border-vinho/5 group hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-petroleo-soft text-petroleo flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-microscope"></i></div>
+                    <h3 class="font-display font-bold text-xl text-vinho mb-2.5">Exames Laboratoriais</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">Exames rápidos e precisos para apoiar diagnósticos seguros.</p>
+                    <button onclick="openBookingModal('Exames Laboratoriais')" class="inline-flex items-center gap-2 text-xs font-bold text-petroleo">Saiba mais <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="bg-white rounded-3xl p-7 shadow-soft hover:shadow-card-hover transition-all duration-300 border border-vinho/5 group hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-magenta-soft text-magenta flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-kit-medical"></i></div>
+                    <h3 class="font-display font-bold text-xl text-vinho mb-2.5">Cirurgias</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">Centro cirúrgico preparado e equipe experiente para procedimentos com segurança.</p>
+                    <button onclick="openBookingModal('Cirurgia')" class="inline-flex items-center gap-2 text-xs font-bold text-magenta">Falar com a equipe <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="bg-white rounded-3xl p-7 shadow-soft hover:shadow-card-hover transition-all duration-300 border border-vinho/5 group hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-laranja-soft text-laranja flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-passport"></i></div>
+                    <h3 class="font-display font-bold text-xl text-vinho mb-2.5">Passaporte Pet</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">Orientação completa para viajar com seu pet com tranquilidade.</p>
+                    <button onclick="openBookingModal('Passaporte Pet')" class="inline-flex items-center gap-2 text-xs font-bold text-laranja">Quero saber mais <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="bg-white rounded-3xl p-7 shadow-soft hover:shadow-card-hover transition-all duration-300 border border-vinho/5 group hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-petroleo-soft text-petroleo flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-clock"></i></div>
+                    <h3 class="font-display font-bold text-xl text-vinho mb-2.5">Atendimento nos Fins de Semana</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">Cuidado quando você mais precisa, também aos finais de semana.</p>
+                    <button onclick="openBookingModal('Atendimento Fim de Semana')" class="inline-flex items-center gap-2 text-xs font-bold text-petroleo">Ver horários <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PLANOS -->
+    <section id="planos" class="py-20 lg:py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-laranja bg-laranja-soft px-3.5 py-1 rounded-full mb-3">Vem ser de Casa!</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-vinho mb-4">Planos Pets feitos para caber no seu bolso</h2>
+                <p class="text-slate-600 text-sm sm:text-base">Mais prevenção, mais tranquilidade e mais cuidado para o seu pet o ano todo.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <div class="bg-bege-soft rounded-3xl p-8 border border-vinho/10 flex flex-col justify-between hover:shadow-lg transition-all">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-petroleo mb-2">Essencial</p>
+                        <h3 class="font-display font-extrabold text-2xl text-vinho mb-4">Plano Básico</h3>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-petroleo mt-0.5"></i> Consultas com desconto</li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-petroleo mt-0.5"></i> 1 Check-up anual básico</li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-petroleo mt-0.5"></i> Descontos em vacinas</li>
+                        </ul>
+                    </div>
+                    <button onclick="openBookingModal('Plano Básico')" class="mt-8 w-full bg-white border-2 border-petroleo/20 text-petroleo font-display font-bold py-3 rounded-full hover:bg-petroleo hover:text-white transition-colors">Quero esse plano</button>
+                </div>
+                <div class="bg-vinho rounded-3xl p-8 border border-vinho shadow-xl flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-4 right-4 bg-laranja text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Mais escolhido</div>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-laranja mb-2">Completo</p>
+                        <h3 class="font-display font-extrabold text-2xl text-white mb-4">Plano Conforto</h3>
+                        <ul class="space-y-3 text-sm text-white/90">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-laranja mt-0.5"></i> Consultas inclusas (conforme regras)</li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-laranja mt-0.5"></i> Vacinas com condições especiais</li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-laranja mt-0.5"></i> Orientação de Passaporte Pet</li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-laranja mt-0.5"></i> Descontos em exames</li>
+                        </ul>
+                    </div>
+                    <button onclick="openBookingModal('Plano Conforto')" class="mt-8 w-full bg-laranja text-white font-display font-bold py-3 rounded-full hover:bg-laranja-hover transition-colors">Quero ser de Casa</button>
+                </div>
+                <div class="bg-bege-soft rounded-3xl p-8 border border-vinho/10 flex flex-col justify-between hover:shadow-lg transition-all">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-magenta mb-2">Premium</p>
+                        <h3 class="font-display font-extrabold text-2xl text-vinho mb-4">Plano Família</h3>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-magenta mt-0.5"></i> Acompanhamento completo</li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-magenta mt-0.5"></i> Check-up semestral completo</li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-magenta mt-0.5"></i> Prioridade no agendamento</li>
+                        </ul>
+                    </div>
+                    <button onclick="openBookingModal('Plano Família')" class="mt-8 w-full bg-white border-2 border-magenta/20 text-magenta font-display font-bold py-3 rounded-full hover:bg-magenta hover:text-white transition-colors">Falar com a equipe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. SOBRE -->
+    <section id="sobre" class="py-20 bg-laranja">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-magenta bg-magenta-soft px-3.5 py-1 rounded-full mb-3">Sobre a Clínica Casa</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-vinho mb-5">Cuidado de verdade, como em casa.</h2>
+                    <p class="text-slate-600 leading-relaxed mb-4">A <strong>Clínica Casa</strong> nasceu para oferecer um atendimento veterinário acolhedor, moderno e completo. Aqui, cada pet é tratado com carinho, respeito e atenção aos detalhes.</p>
+                    <p class="text-slate-600 leading-relaxed mb-6">Nossa equipe une conhecimento técnico e amor pelos animais para cuidar da saúde de cães e gatos em todas as fases da vida.</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-bege-soft rounded-2xl p-4 border border-vinho/5">
+                            <p class="font-display font-extrabold text-2xl text-vinho">+Cuidado</p>
+                            <p class="text-sm text-slate-600">Atendimento humanizado</p>
+                        </div>
+                        <div class="bg-bege-soft rounded-2xl p-4 border border-vinho/5">
+                            <p class="font-display font-extrabold text-2xl text-vinho">7 dias</p>
+                            <p class="text-sm text-slate-600">Presença quando importa</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="imagens/image.png_7908e447.webp" alt="Equipe da Clínica Casa cuidando de pet" class="w-full h-full object-cover aspect-[4/3]">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CONTATO -->
+    <section id="contato" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-petroleo bg-petroleo-soft px-3.5 py-1 rounded-full mb-3">Fale com a gente</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-vinho mb-4">Estamos prontos para cuidar do seu pet</h2>
+                <p class="text-slate-600 mb-6">Agende sua consulta, tire dúvidas sobre os Planos Pets ou fale diretamente com nossa equipe pelo WhatsApp.</p>
+                <div class="flex items-center gap-4">
+                    <a href="https://wa.me/5581999999790" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-md hover:scale-105 transition-transform">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    </a>
+                    <a href="https://www.instagram.com/clinicacasacca/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-12 h-12 rounded-full bg-magenta text-white flex items-center justify-center shadow-md hover:scale-105 transition-transform">
+                        <i class="fa-brands fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="https://www.facebook.com/clinicacasacca/?locale=pt_BR" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-12 h-12 rounded-full bg-[#1877F2] text-white flex items-center justify-center shadow-md hover:scale-105 transition-transform">
+                        <i class="fa-brands fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Casa+Centro+de+Cuidado+Animal+Caruaru+PE&hl=pt-BR&gl=BR" target="_blank" rel="noopener noreferrer" aria-label="Avaliações no Google" class="w-12 h-12 rounded-full bg-white text-[#4285F4] border border-slate-200 flex items-center justify-center shadow-md hover:scale-105 transition-transform">
+                        <i class="fa-brands fa-google text-xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <div class="rounded-3xl overflow-hidden border border-vinho/10 shadow-soft min-h-[300px] sm:min-h-[420px]">
+                    <iframe
+                        title="Mapa - Clínica Casa"
+                        src="https://www.google.com/maps?q=Rua%20Laudelino%20Rocha,%201021,%20Caruaru,%20PE,%20Brazil,%2055012-690&output=embed"
+                        width="100%" height="100%" style="border:0; min-height:300px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="relative bg-bege-soft rounded-3xl p-6 sm:p-8 border border-vinho/10 shadow-soft h-full mt-10 lg:mt-0">
+                    <img src="imagens/Pug%20Feliz%20Espiando%20na%20Borda.webp" alt="Pug feliz espiando" class="absolute -top-[96px] sm:-top-[131px] right-[18%] sm:right-[35%] w-[110px] sm:w-[154px] h-auto pointer-events-none select-none drop-shadow-md" style="z-index: 2;">
+                    <h3 class="font-display font-bold text-xl text-vinho mb-5">Agendamento rápido</h3>
+                    <form id="booking-form" class="space-y-4">
+                        <div><label class="block text-xs font-bold text-slate-600 mb-1.5">Seu nome</label><input id="booking-name" type="text" required class="w-full px-4 py-3 rounded-xl border border-vinho/10 bg-white focus:outline-none focus:ring-2 focus:ring-magenta/20" placeholder="Digite seu nome"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 mb-1.5">Nome do pet</label><input id="booking-pet" type="text" required class="w-full px-4 py-3 rounded-xl border border-vinho/10 bg-white focus:outline-none focus:ring-2 focus:ring-magenta/20" placeholder="Nome do seu pet"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 mb-1.5">Serviço</label>
+                            <select id="booking-service" class="w-full px-4 py-3 rounded-xl border border-vinho/10 bg-white focus:outline-none focus:ring-2 focus:ring-magenta/20">
+                                <option value="Consulta Veterinária">Consulta Veterinária</option>
+                                <option value="Check-up Preventivo">Check-up Preventivo</option>
+                                <option value="Vacinação">Vacinação</option>
+                                <option value="Exames Laboratoriais">Exames Laboratoriais</option>
+                                <option value="Passaporte Pet">Passaporte Pet</option>
+                                <option value="Planos Pets">Planos Pets</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-laranja hover:bg-laranja-hover text-white font-display font-bold py-3.5 rounded-full shadow-md transition-colors"><i class="fa-brands fa-whatsapp mr-2"></i>Agendar pelo WhatsApp</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-vinho text-white pt-12 pb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+                <div>
+                    <a href="#inicio" aria-label="Voltar ao início">
+                        <img src="imagens/Log%C3%B3tipo%20Cl%C3%ADnica%20Casa%20Animal%20S.F.webp" alt="Clínica Casa - Centro de Cuidado Animal" class="h-16 w-auto object-contain mb-4" style="filter: brightness(0) invert(1);">
+                    </a>
+                    <p class="text-sm text-white/80 leading-relaxed max-w-sm">Cuidado veterinário completo, com carinho e confiança para quem faz parte da sua família.</p>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-lg mb-4">Links</h4>
+                    <div class="flex flex-col gap-2 text-sm text-white/80">
+                        <a href="#inicio" class="hover:text-laranja transition-colors">Início</a>
+                        <a href="#servicos" class="hover:text-laranja transition-colors">Serviços</a>
+                        <a href="#planos" class="hover:text-laranja transition-colors">Planos Pets</a>
+                        <a href="#sobre" class="hover:text-laranja transition-colors">Sobre nós</a>
+                        <a href="#contato" class="hover:text-laranja transition-colors">Contato</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-lg mb-4">Contato</h4>
+                    <div class="flex items-center gap-4">
+                        <a href="https://wa.me/5581999999790" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#25D366] transition-colors">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </a>
+                        <a href="https://www.instagram.com/clinicacasacca/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-magenta transition-colors">
+                            <i class="fa-brands fa-instagram text-xl"></i>
+                        </a>
+                        <a href="https://www.facebook.com/clinicacasacca/?locale=pt_BR" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#1877F2] transition-colors">
+                            <i class="fa-brands fa-facebook-f text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/15 mt-10 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+                <p>© 2026 Clínica Casa — Centro de Cuidado Animal. Todos os direitos reservados.</p>
+                <p>Feito com carinho para pets e tutores.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/50" onclick="closeBookingModal()"></div>
+        <div class="relative bg-white rounded-3xl p-6 sm:p-8 w-full max-w-lg shadow-2xl">
+            <button onclick="closeBookingModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="font-display font-extrabold text-2xl text-vinho mb-2">Agendar atendimento</h3>
+            <p class="text-sm text-slate-600 mb-5">Preencha os dados e vamos te atender pelo WhatsApp.</p>
+            <form id="booking-form-modal" class="space-y-4">
+                <input id="modal-name" type="text" required class="w-full px-4 py-3 rounded-xl border border-vinho/10 bg-bege-soft/50 focus:outline-none focus:ring-2 focus:ring-magenta/20" placeholder="Seu nome">
+                <input id="modal-pet" type="text" required class="w-full px-4 py-3 rounded-xl border border-vinho/10 bg-bege-soft/50 focus:outline-none focus:ring-2 focus:ring-magenta/20" placeholder="Nome do pet">
+                <select id="modal-service" class="w-full px-4 py-3 rounded-xl border border-vinho/10 bg-bege-soft/50 focus:outline-none focus:ring-2 focus:ring-magenta/20">
+                    <option value="Consulta Veterinária">Consulta Veterinária</option>
+                    <option value="Check-up Preventivo">Check-up Preventivo</option>
+                    <option value="Vacinação">Vacinação</option>
+                    <option value="Exames Laboratoriais">Exames Laboratoriais</option>
+                    <option value="Passaporte Pet">Passaporte Pet</option>
+                    <option value="Planos Pets">Planos Pets</option>
+                    <option value="Atendimento Fim de Semana">Atendimento Fim de Semana</option>
+                </select>
+                <button type="submit" class="w-full bg-laranja hover:bg-laranja-hover text-white font-display font-bold py-3.5 rounded-full"><i class="fa-brands fa-whatsapp mr-2"></i>Enviar no WhatsApp</button>
+            </form>
+        </div>
+    </div>
+    </div>
+
+    <!-- Botão flutuante WhatsApp -->
+    <a href="https://wa.me/5581999999790?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20Cl%C3%ADnica%20Casa." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" class="whatsapp-float-pulse fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xl hover:scale-105 transition-transform">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <script>
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function openBookingModal(service) {
+            const modal = document.getElementById('booking-modal');
+            const select = document.getElementById('modal-service');
+            if (service && select) {
+                const exists = Array.from(select.options).some(o => o.value === service);
+                if (!exists) { const opt = document.createElement('option'); opt.value = service; opt.textContent = service; select.appendChild(opt); }
+                select.value = service;
+            }
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+        }
+        function closeBookingModal() { const modal = document.getElementById('booking-modal'); modal.classList.add('hidden'); modal.classList.remove('flex'); }
+                function buildWhatsAppLink(name, pet, service) {
+            const msg = `Olá! Meu nome é ${name}. Gostaria de agendar ${service} para o pet ${pet}.`;
+            return `https://wa.me/5581999999790?text=${encodeURIComponent(msg)}`;
+        }
+        document.getElementById('booking-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            window.open(buildWhatsAppLink(document.getElementById('booking-name').value.trim(), document.getElementById('booking-pet').value.trim(), document.getElementById('booking-service').value), '_blank');
+        });
+        document.getElementById('booking-form-modal')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            window.open(buildWhatsAppLink(document.getElementById('modal-name').value.trim(), document.getElementById('modal-pet').value.trim(), document.getElementById('modal-service').value), '_blank');
+            closeBookingModal();
+        });
+
+        // Hero slider
+        (function () {
+            const slides = Array.from(document.querySelectorAll('#hero-slider .hero-slide'));
+            if (slides.length < 2) return;
+            let i = 0;
+            setInterval(() => {
+                slides[i].style.opacity = '0';
+                i = (i + 1) % slides.length;
+                slides[i].style.opacity = '1';
+            }, 3500);
+        })();
+
+        // Pegadas animadas no background do hero (cachorro laranja / gato rosa)
+        (function () {
+            const wrap = document.getElementById('hero-paws');
+            if (!wrap) return;
+            function pawSVG(type, color, size) {
+                if (type === 'cat') {
+                    // Pata de gato: almofada menor e arredondada + dedos pequenos e bem redondos
+                    const pad = '<path d="M12 20.2c-2.7 0-5.1-1.7-5.7-4.1-.5-2 .5-3.9 2.5-4.8 1-.5 2.1-.7 3.2-.7s2.2.2 3.2.7c2 .9 3 2.8 2.5 4.8-.6 2.4-3 4.1-5.7 4.1z" fill="' + color + '"/>';
+                    const toes = ''
+                        + '<circle cx="6.1" cy="8.3" r="1.7" fill="' + color + '"/>'
+                        + '<circle cx="9.8" cy="6.2" r="1.75" fill="' + color + '"/>'
+                        + '<circle cx="14.2" cy="6.2" r="1.75" fill="' + color + '"/>'
+                        + '<circle cx="17.9" cy="8.3" r="1.7" fill="' + color + '"/>';
+                    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + pad + toes + '</svg>';
+                }
+                // Pata de cachorro: almofada maior, mais "coração/triangular" + dedos ovais maiores
+                const pad = '<path d="M12 21c-3.2 0-6.1-1.8-6.8-4.6-.6-2.3.5-4.5 2.8-5.6 1.2-.6 2.6-.9 4-.9s2.8.3 4 .9c2.3 1.1 3.4 3.3 2.8 5.6-.7 2.8-3.6 4.6-6.8 4.6z" fill="' + color + '"/><path d="M8.6 12.1c.9-1 2.1-1.5 3.4-1.5s2.5.5 3.4 1.5" fill="' + color + '"/>';
+                const toes = ''
+                    + '<ellipse cx="5.4" cy="8.2" rx="2.1" ry="2.5" fill="' + color + '"/>'
+                    + '<ellipse cx="9.5" cy="5.7" rx="2.1" ry="2.5" fill="' + color + '"/>'
+                    + '<ellipse cx="14.5" cy="5.7" rx="2.1" ry="2.5" fill="' + color + '"/>'
+                    + '<ellipse cx="18.6" cy="8.2" rx="2.1" ry="2.5" fill="' + color + '"/>';
+                return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + pad + toes + '</svg>';
+            }
+            function spawnTrail() {
+                const rect = wrap.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+                const type = Math.random() > 0.5 ? 'dog' : 'cat';
+                const color = type === 'dog' ? '#F28A1A' : '#E84A8A'; // laranja cachorro / rosa gato
+                const size = type === 'dog' ? 28 : 24;
+                const startX = 5 + Math.random() * 90;
+                const startY = 8 + Math.random() * 80;
+                const angle = Math.random() * Math.PI * 2;
+                const step = 4.2 + Math.random() * 2.2;
+                const steps = 5 + Math.floor(Math.random() * 4);
+                const driftX = Math.cos(angle) * step;
+                const driftY = Math.sin(angle) * step;
+                const perpAngle = angle + Math.PI / 2;
+                for (let i = 0; i < steps; i++) {
+                    const el = document.createElement('div');
+                    const side = i % 2 === 0 ? -1 : 1;
+                    const x = startX + driftX * i + Math.cos(perpAngle) * side * 1.15;
+                    const y = startY + driftY * i + Math.sin(perpAngle) * side * 1.15;
+                    const rot = (angle * 180 / Math.PI) + 90 + (side * 10);
+                    el.innerHTML = pawSVG(type, color, size);
+                    el.style.position = 'absolute';
+                    el.style.left = x + '%';
+                    el.style.top = y + '%';
+                    el.style.opacity = '0';
+                    el.style.transform = 'translate(-50%, -50%) rotate(' + rot + 'deg) scale(0.75)';
+                    el.style.transition = 'opacity 450ms ease, transform 450ms ease';
+                    el.style.willChange = 'opacity, transform';
+                    wrap.appendChild(el);
+                    const appear = i * 420;
+                    const visibleMs = 2400;
+                    setTimeout(() => { el.style.opacity = type === 'dog' ? '0.28' : '0.24'; el.style.transform = 'translate(-50%, -50%) rotate(' + rot + 'deg) scale(1)'; }, appear);
+                    setTimeout(() => { el.style.opacity = '0'; }, appear + visibleMs);
+                    setTimeout(() => { el.remove(); }, appear + visibleMs + 600);
+                }
+            }
+            for (let k = 0; k < 4; k++) setTimeout(spawnTrail, k * 500);
+            setInterval(spawnTrail, 1700);
+        })();
+    </script>
+</body>
+</html>
+
